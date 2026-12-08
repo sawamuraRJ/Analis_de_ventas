@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 const runtimeRequire = createRequire('C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1207-868-0_26.1207.868.0_x64__3k8sg7r9htsxt/dependencies/node/.runtime_anchor.cjs');
 const { SpreadsheetFile, Workbook } = await import(`file:///${runtimeRequire.resolve('@oai/artifact-tool').replaceAll('\\', '/')}`);
 
-const root = new URL('../', import.meta.url).pathname.replace(/^\//, '').replaceAll('%20', ' ');
+const root = new URL('../../', import.meta.url).pathname.replace(/^\//, '').replaceAll('%20', ' ');
 const readJson = async (p) => JSON.parse(await fs.readFile(new URL(p, import.meta.url), 'utf8'));
 const payload = await readJson('./dashboard_data.json');
 const workbook = Workbook.create();
@@ -184,7 +184,7 @@ console.log(info.ndjson);
 const auditInfo = await workbook.inspect({ kind: 'region,formula', sheetId: 'Checks', range: 'B5:D8', maxChars: 2000, tableMaxRows: 6, tableMaxCols: 4 });
 console.log(auditInfo.ndjson);
 const preview = await workbook.render({ sheetName: 'Dashboard', range: 'B2:N57', scale: 1, format: 'png' });
-await fs.writeFile(new URL('../images/dashboard_preview.png', import.meta.url), new Uint8Array(await preview.arrayBuffer()));
+await fs.writeFile(new URL('../../resultados/imagenes/dashboard_preview.png', import.meta.url), new Uint8Array(await preview.arrayBuffer()));
 const out = await SpreadsheetFile.exportXlsx(workbook);
-await out.save(new URL('../excel/Sales_Profitability_Analytics.xlsx', import.meta.url).pathname.replace(/^\//, '').replaceAll('%20', ' '));
+await out.save(new URL('../../resultados/Excel/Sales_Profitability_Analytics.xlsx', import.meta.url).pathname.replace(/^\//, '').replaceAll('%20', ' '));
 console.log('Workbook exported.');

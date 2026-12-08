@@ -12,7 +12,7 @@ Microsoft Corporation, Annual Report FY2025, Note 18 (Segment Information and Ge
 
 ## Preparación
 
-Los valores se transcriben de las tablas oficiales de FY2025, que presentan importes comparativos para FY2023–FY2025 y explican que los periodos anteriores se recastaron para ajustarse a la estructura de segmentos de FY2025. El script `scripts/build_project.py` escribe CSV UTF-8 con cabeceras, mantiene importes como números enteros en millones de USD y comprueba que los totales por segmento, producto/servicio y geografía reconcilien con los ingresos y la utilidad operativa reportados. No se inventan transacciones ni se imputan datos.
+Los valores se transcriben de las tablas oficiales de FY2025, que presentan importes comparativos para FY2023–FY2025 y explican que los periodos anteriores se recastaron para ajustarse a la estructura de segmentos de FY2025. El script `codigo/scripts/build_project.py` escribe CSV UTF-8 con cabeceras, mantiene importes como números enteros en millones de USD y comprueba que los totales por segmento, producto/servicio y geografía reconcilien con los ingresos y la utilidad operativa reportados. No se inventan transacciones ni se imputan datos.
 
 ## Definiciones y límites
 
